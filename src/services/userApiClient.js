@@ -1,4 +1,4 @@
-import axiosClient from "./api"; // pastikan axiosClient sudah set baseURL ke MockAPI
+import axiosClient from "./api";
 
 const userService = {
   register: (data) => {
@@ -7,7 +7,7 @@ const userService = {
       email: data.email,
       phone: data.phone,
       password: data.password,
-      avatar: data.avatar || "/images/profile.png", // default avatar
+      avatar: data.avatar || "/images/profile.png",
       createdAt: new Date().toISOString(),
     };
     return axiosClient.post("/users", payload);
@@ -31,7 +31,7 @@ const userService = {
       email: data.email,
       phone: data.phone,
       password: data.password,
-      avatar: data.avatar || "/images/profile.png", // update avatar juga
+      avatar: data.avatar || "/images/profile.png",
     };
     return axiosClient.put(`/users/${id}`, payload);
   },

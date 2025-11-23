@@ -5,7 +5,6 @@ export const getAllProducts = async (query) => {
     let sql = "SELECT * FROM products WHERE 1=1";
     const params = [];
 
-    // Search
     if (query.search) {
       sql += " AND (title LIKE ? OR tutor_name LIKE ? OR description LIKE ?)";
       params.push(
@@ -15,7 +14,6 @@ export const getAllProducts = async (query) => {
       );
     }
 
-    // Filter price
     if (query.minPrice) {
       sql += " AND price >= ?";
       params.push(query.minPrice);
@@ -26,7 +24,6 @@ export const getAllProducts = async (query) => {
       params.push(query.maxPrice);
     }
 
-    // Sorting
     if (query.sortBy) {
       const allowedSort = ["price", "title", "tutor_name", "created_at"];
       if (allowedSort.includes(query.sortBy)) {
@@ -43,7 +40,6 @@ export const getAllProducts = async (query) => {
   });
 };
 
-/** Get product by ID */
 export const getProductById = async (id) => {
   return new Promise((resolve, reject) => {
     db.query("SELECT * FROM products WHERE id = ?", [id], (err, rows) => {
@@ -53,7 +49,6 @@ export const getProductById = async (id) => {
   });
 };
 
-/** Create new product */
 export const createProduct = async (data) => {
   return new Promise((resolve, reject) => {
     const { tutor_name, title, description, price, image } = data;
@@ -70,7 +65,6 @@ export const createProduct = async (data) => {
   });
 };
 
-/** Update product */
 export const updateProduct = async (id, data) => {
   return new Promise((resolve, reject) => {
     const { tutor_name, title, description, price, image } = data;
@@ -88,7 +82,6 @@ export const updateProduct = async (id, data) => {
   });
 };
 
-/** Delete product */
 export const deleteProduct = async (id) => {
   return new Promise((resolve, reject) => {
     db.query("DELETE FROM products WHERE id = ?", [id], (err) => {

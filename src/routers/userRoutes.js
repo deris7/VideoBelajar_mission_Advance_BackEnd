@@ -1,4 +1,3 @@
-// src/routers/userRoutes.js
 import express from "express";
 import {
   getAllUsers,
@@ -16,7 +15,6 @@ import fs from "fs";
 
 const router = express.Router();
 
-/* Multer config for uploads */
 const uploadDir = path.resolve("uploads");
 if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
 const storage = multer.diskStorage({
@@ -25,8 +23,6 @@ const storage = multer.diskStorage({
     cb(null, `${Date.now()}-${file.originalname.replace(/\s+/g, "_")}`),
 });
 const upload = multer({ storage, limits: { fileSize: 5 * 1024 * 1024 } }); // 5MB
-
-// register
 
 router.post("/register", async (req, res) => {
   try {
@@ -37,7 +33,6 @@ router.post("/register", async (req, res) => {
   }
 });
 
-// verify email endpoint (GET ?token=xxx or /verify/:token)
 router.get("/verify-email", async (req, res) => {
   try {
     const token = req.query.token;
@@ -79,7 +74,6 @@ router.get("/users", authMiddleware.verifyToken, async (req, res) => {
   }
 });
 
-// get by id (protected)
 router.get("/users/:id", authMiddleware.verifyToken, async (req, res) => {
   try {
     const result = await getUserById(req.params.id);
@@ -90,7 +84,6 @@ router.get("/users/:id", authMiddleware.verifyToken, async (req, res) => {
   }
 });
 
-// update user (protected)
 router.put("/users/:id", authMiddleware.verifyToken, async (req, res) => {
   try {
     const result = await updateUser(req.params.id, req.body);
@@ -100,7 +93,6 @@ router.put("/users/:id", authMiddleware.verifyToken, async (req, res) => {
   }
 });
 
-// delete user (protected)
 router.delete("/users/:id", authMiddleware.verifyToken, async (req, res) => {
   try {
     const result = await deleteUser(req.params.id);
@@ -110,7 +102,6 @@ router.delete("/users/:id", authMiddleware.verifyToken, async (req, res) => {
   }
 });
 
-// upload avatar
 router.post(
   "/upload",
   authMiddleware.verifyToken,
@@ -123,7 +114,6 @@ router.post(
 
       const url = `/uploads/${req.file.filename}`;
 
-      // update avatar user di database
       await updateUser(req.user.id, { avatar: url });
 
       res.json({

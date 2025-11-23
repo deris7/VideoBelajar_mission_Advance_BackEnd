@@ -12,7 +12,7 @@ const verifyToken = (req, res, next) => {
     if (!token) return res.status(401).json({ error: "Token required" });
 
     const decoded = jwt.verify(token, JWT_SECRET);
-    // attach user info to req
+
     req.user = decoded;
     next();
   } catch (err) {

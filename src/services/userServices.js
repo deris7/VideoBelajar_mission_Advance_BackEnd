@@ -1,4 +1,3 @@
-// src/services/userServices.js
 import db from "../database/databases.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
@@ -10,13 +9,9 @@ dotenv.config();
 const JWT_SECRET = process.env.JWT_SECRET || "secret";
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || "1d";
 
-/** Generate JWT */
 const createToken = (payload) =>
   jwt.sign(payload, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
 
-/** ===========================================================
- * GET ALL USERS
- * =========================================================== */
 export const getAllUsers = (params = {}) => {
   return new Promise((resolve, reject) => {
     let { search, filterField, filterValue, sortBy, sortDir, page, limit } =
@@ -58,9 +53,6 @@ export const getAllUsers = (params = {}) => {
   });
 };
 
-/** ===========================================================
- * GET USER BY ID
- * =========================================================== */
 export const getUserById = (id) => {
   return new Promise((resolve, reject) => {
     db.query(
@@ -122,7 +114,6 @@ export const registerUser = async (data) => {
       db.query(query, values, (err, result) => {
         if (err) return reject(err);
 
-        // Kirim email verifikasi tanpa mengganggu response
         sendMail(data.email, verification_token, data.fullname)
           .then((info) => {
             console.log("Verification email sent:", info && info.messageId);

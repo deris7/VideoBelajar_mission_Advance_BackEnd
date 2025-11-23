@@ -1,4 +1,3 @@
-// src/services/mailService.js
 import nodemailer from "nodemailer";
 import dotenv from "dotenv";
 dotenv.config();
@@ -6,19 +5,18 @@ dotenv.config();
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
   port: Number(process.env.SMTP_PORT) || 2525,
-  secure: false, // mailtrap: false for port 2525
+  secure: false,
   auth: {
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS,
   },
   logger: true,
   debug: true,
-  connectionTimeout: 10000, // 10s
-  greetingTimeout: 5000, // 5s
-  socketTimeout: 10000, // 10s
+  connectionTimeout: 10000,
+  greetingTimeout: 5000,
+  socketTimeout: 10000,
 });
 
-// optional: verify connection on startup (logs error but won't crash)
 transporter.verify().then(
   () => {
     console.log("Mail transporter ready");
@@ -43,6 +41,5 @@ export default async function sendMail(email, token, fullname = "") {
     `,
   };
 
-  // return promise so caller can choose to await or .catch()
   return transporter.sendMail(mailOptions);
 }
