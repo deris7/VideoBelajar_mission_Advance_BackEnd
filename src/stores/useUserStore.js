@@ -25,9 +25,7 @@ export const useUserStore = create(
         }
       },
 
-      // =====================
-      // LOGIN
-      // =====================
+      
       login: async (email, password) => {
         try {
           const user = await userService.login(email, password);
@@ -49,9 +47,7 @@ export const useUserStore = create(
         set({ currentUser: null });
       },
 
-      // =====================
-      // UPDATE USER
-      // =====================
+      
       updateUser: async (id, data) => {
         try {
           const res = await userService.updateUser(id, data);
@@ -64,9 +60,7 @@ export const useUserStore = create(
         }
       },
 
-      // =====================
-      // DELETE USER
-      // =====================
+      
       deleteUser: async (id) => {
         try {
           await userService.deleteUser(id);
@@ -77,9 +71,7 @@ export const useUserStore = create(
         }
       },
 
-      // =====================
-      // LOAD USER DARI LOCALSTORAGE
-      // =====================
+   
       loadCurrentUser: () => {
         const user = get().currentUser;
         if (user) {
@@ -88,7 +80,7 @@ export const useUserStore = create(
       },
     }),
     {
-      name: "user-storage", // key di localStorage
+      name: "user-storage", 
     }
   )
 );

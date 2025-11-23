@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Waktu pembuatan: 06 Nov 2025 pada 01.10
+-- Waktu pembuatan: 23 Nov 2025 pada 14.40
 -- Versi server: 10.4.32-MariaDB
 -- Versi PHP: 8.2.12
 
@@ -42,8 +42,13 @@ CREATE TABLE `products` (
 --
 
 INSERT INTO `products` (`id`, `tutor_name`, `title`, `description`, `price`, `image`, `createdAt`) VALUES
-(1, '', '', NULL, 0.00, NULL, '2025-11-04 22:17:40'),
-(2, 'Jenna Ortega', 'UI/UX Design', 'Belajar UI/UX Design dengan figma', 300000.00, 'default.jpg', '2025-11-05 00:04:29');
+(1, 'Deris Pakiding', 'Cloud Computing', 'Belajar IT Infrastructure', 350000.00, NULL, '2025-11-04 22:17:40'),
+(4, 'Derpak', 'Learn Basic Javascript', 'Belajar basic Javascript untuk pemula', 250000.00, NULL, '2025-11-23 10:42:12'),
+(5, 'Deris', 'Python for data visualization', 'Belajar basic visualisasi menggunakan pemrograman Python', 250000.00, NULL, '2025-11-23 10:43:08'),
+(6, 'Pakiding', 'Intermediate UI/UX Design and Product Management', 'Belajar UI/UX designe tingkat lanjut', 450000.00, NULL, '2025-11-23 10:44:31'),
+(7, 'Pakiding', 'Pengenalan dasar UI/UX dengan Figma', 'pengenalan dasar UI/UX dengan figma untuk pemula', 200000.00, NULL, '2025-11-23 10:46:12'),
+(8, 'Pakiding', 'Pengenalan dasar pemrograman Python', 'Belajar pemrograman Python tingkat dasar', 200000.00, NULL, '2025-11-23 10:47:14'),
+(9, 'Pakiding', 'Infrastructure Cloud Computing', 'Belajar pemodelan arsitektur cloud computing tingkat lanjut', 375000.00, NULL, '2025-11-23 10:48:43');
 
 -- --------------------------------------------------------
 
@@ -53,20 +58,23 @@ INSERT INTO `products` (`id`, `tutor_name`, `title`, `description`, `price`, `im
 
 CREATE TABLE `users` (
   `id` int(11) NOT NULL,
-  `name` varchar(100) NOT NULL,
   `email` varchar(100) NOT NULL,
   `password` varchar(255) NOT NULL,
   `phone` varchar(20) DEFAULT NULL,
   `avatar` varchar(255) DEFAULT NULL,
-  `createdAt` timestamp NOT NULL DEFAULT current_timestamp()
+  `createdAt` timestamp NULL DEFAULT current_timestamp(),
+  `fullname` varchar(100) NOT NULL,
+  `verification_token` varchar(255) DEFAULT NULL,
+  `is_verified` tinyint(1) DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data untuk tabel `users`
 --
 
-INSERT INTO `users` (`id`, `name`, `email`, `password`, `phone`, `avatar`, `createdAt`) VALUES
-(1, 'Deris Pakiding', 'Deris@example.com', '$2b$10$akTiroxwXAqqWpxHoz2va.o6IWBknSHOX673x7yqt0F5p0PRrN5XK', '081234567890', '/images/profile.png', '2025-11-05 00:42:53');
+INSERT INTO `users` (`id`, `email`, `password`, `phone`, `avatar`, `createdAt`, `fullname`, `verification_token`, `is_verified`) VALUES
+(18, 'Derpaki@test.com', '$2b$10$Ec4y/VDv1iLVFLJJw8ho8eTIGpuVAxKSmF.FXopQY1vAHpphLHd4.', NULL, '/images/profile.png', '2025-11-21 18:47:20', 'Deris2', NULL, 1),
+(19, 'pakiding@test.com', '$2b$10$/frZ2njRPoY06.URN5l/J.4ZVfBDnUxOgljIX4/q5//L/hphj4jj6', NULL, '/uploads/1763900116606-bakugo.jpg', '2025-11-23 05:17:36', 'Deris Pakiding', NULL, 1);
 
 --
 -- Indexes for dumped tables
@@ -93,13 +101,13 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT untuk tabel `products`
 --
 ALTER TABLE `products`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT untuk tabel `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

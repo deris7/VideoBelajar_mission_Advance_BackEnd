@@ -1,9 +1,8 @@
-import mysql from "mysql2/promise";
+import mysql from "mysql2";
 import dotenv from "dotenv";
 
 dotenv.config();
 
-// create a connection pool (recommended)
 const db = mysql.createPool({
   host: process.env.DB_HOST,
   user: process.env.DB_USER,
@@ -11,13 +10,13 @@ const db = mysql.createPool({
   database: process.env.DB_NAME,
 });
 
-// Test connection
-try {
-  const connection = await db.getConnection();
+db.getConnection((err, connection) => {
+  if (err) {
+    console.error("❌ Database connection failed:", err.message);
+    return;
+  }
   console.log("✅ Connected to MySQL Database");
   connection.release();
-} catch (error) {
-  console.error("❌ Database connection failed:", error.message);
-}
+});
 
 export default db;

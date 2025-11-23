@@ -11,18 +11,16 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 app.use(cors());
-app.use(express.json()); // menangani JSON body
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-// Routes API
 app.use("/api/users", userRoutes);
 app.use("/api/products", productRoutes);
 
-// Root check (optional)
 app.get("/", (req, res) => {
-  res.send("✅ Backend is running...");
+  res.send("Backend is running...");
 });
 
-// Run server
 app.listen(PORT, () => {
-  console.log(`🚀 Server is running at http://localhost:${PORT}`);
+  console.log(`Server is running at http://localhost:${PORT}`);
 });

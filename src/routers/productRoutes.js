@@ -9,15 +9,17 @@ import {
 
 const router = express.Router();
 
+/** GET ALL PRODUCTS + FILTER + SORT + SEARCH */
 router.get("/", async (req, res) => {
   try {
-    const products = await getAllProducts();
+    const products = await getAllProducts(req.query); // ← DIBENERIN DI SINI
     res.json(products);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
+/** GET PRODUCT BY ID */
 router.get("/:id", async (req, res) => {
   try {
     const product = await getProductById(req.params.id);
@@ -28,6 +30,7 @@ router.get("/:id", async (req, res) => {
   }
 });
 
+/** CREATE PRODUCT */
 router.post("/", async (req, res) => {
   try {
     const result = await createProduct(req.body);
@@ -37,6 +40,7 @@ router.post("/", async (req, res) => {
   }
 });
 
+/** UPDATE PRODUCT (PATCH) */
 router.patch("/:id", async (req, res) => {
   try {
     const result = await updateProduct(req.params.id, req.body);
@@ -46,6 +50,7 @@ router.patch("/:id", async (req, res) => {
   }
 });
 
+/** DELETE PRODUCT */
 router.delete("/:id", async (req, res) => {
   try {
     const result = await deleteProduct(req.params.id);
